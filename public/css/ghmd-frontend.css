@@ -1,0 +1,340 @@
+/* GitHub Markdown to HTML - Frontend Styles */
+
+.ghmd-container {
+	display: flex;
+	border: 1px solid #d0d7de;
+	border-radius: 6px;
+	overflow: hidden;
+	min-height: 500px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #1f2328;
+	background: #fff;
+}
+
+/* Sidebar / Tree Navigation */
+
+.ghmd-sidebar {
+	width: 280px;
+	min-width: 280px;
+	border-right: 1px solid #d0d7de;
+	background: #f6f8fa;
+	overflow-y: auto;
+	max-height: 80vh;
+}
+
+.ghmd-sidebar-header {
+	padding: 12px 16px;
+	border-bottom: 1px solid #d0d7de;
+	background: #f6f8fa;
+	font-size: 13px;
+}
+
+.ghmd-sidebar-header strong {
+	display: block;
+	color: #0969da;
+	word-break: break-word;
+}
+
+.ghmd-sidebar-header .ghmd-path {
+	display: block;
+	color: #656d76;
+	font-size: 12px;
+}
+
+.ghmd-sidebar-header .ghmd-branch {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 2px 8px;
+	background: #ddf4ff;
+	color: #0969da;
+	border-radius: 12px;
+	font-size: 11px;
+	font-weight: 500;
+}
+
+/* Tree */
+
+.ghmd-tree,
+.ghmd-tree ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ghmd-subtree {
+	padding-left: 16px;
+}
+
+.ghmd-tree li {
+	margin: 0;
+}
+
+.ghmd-tree a {
+	display: block;
+	padding: 4px 16px;
+	color: #1f2328;
+	text-decoration: none;
+	font-size: 13px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	border-left: 3px solid transparent;
+	transition: background-color 0.15s;
+}
+
+.ghmd-tree a:hover {
+	background: #eaeef2;
+}
+
+.ghmd-tree .ghmd-file.active > a,
+.ghmd-tree a:focus {
+	background: #ddf4ff;
+	border-left-color: #0969da;
+	color: #0969da;
+	font-weight: 500;
+}
+
+/* Icons */
+
+.ghmd-icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 6px;
+	vertical-align: text-bottom;
+}
+
+.ghmd-icon-dir::before {
+	content: "\1F4C1";
+	font-size: 14px;
+}
+
+.ghmd-dir.open > a .ghmd-icon-dir::before {
+	content: "\1F4C2";
+}
+
+.ghmd-icon-file::before {
+	content: "\1F4C4";
+	font-size: 14px;
+}
+
+/* Directory collapse/expand */
+
+.ghmd-dir > .ghmd-subtree {
+	display: none;
+}
+
+.ghmd-dir.open > .ghmd-subtree {
+	display: block;
+}
+
+/* Content area */
+
+.ghmd-content {
+	flex: 1;
+	padding: 24px 32px;
+	overflow-y: auto;
+	max-height: 80vh;
+	min-width: 0;
+}
+
+.ghmd-placeholder {
+	color: #656d76;
+	font-style: italic;
+}
+
+.ghmd-error {
+	padding: 16px;
+	background: #ffebe9;
+	border: 1px solid #ff8182;
+	border-radius: 6px;
+	color: #82071e;
+}
+
+/* Loading */
+
+.ghmd-loading {
+	text-align: center;
+	padding: 40px;
+	color: #656d76;
+}
+
+.ghmd-loading::after {
+	content: "";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	margin-left: 8px;
+	border: 2px solid #d0d7de;
+	border-top-color: #0969da;
+	border-radius: 50%;
+	animation: ghmd-spin 0.6s linear infinite;
+	vertical-align: middle;
+}
+
+@keyframes ghmd-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Rendered Markdown Content */
+
+.ghmd-rendered {
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+.ghmd-rendered h1,
+.ghmd-rendered h2,
+.ghmd-rendered h3,
+.ghmd-rendered h4,
+.ghmd-rendered h5,
+.ghmd-rendered h6 {
+	margin-top: 24px;
+	margin-bottom: 16px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.ghmd-rendered h1 {
+	font-size: 2em;
+	padding-bottom: 0.3em;
+	border-bottom: 1px solid #d0d7de;
+}
+
+.ghmd-rendered h2 {
+	font-size: 1.5em;
+	padding-bottom: 0.3em;
+	border-bottom: 1px solid #d0d7de;
+}
+
+.ghmd-rendered h3 {
+	font-size: 1.25em;
+}
+
+.ghmd-rendered p {
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+.ghmd-rendered a {
+	color: #0969da;
+	text-decoration: none;
+}
+
+.ghmd-rendered a:hover {
+	text-decoration: underline;
+}
+
+.ghmd-rendered code {
+	padding: 0.2em 0.4em;
+	font-size: 85%;
+	background: rgba(175, 184, 193, 0.2);
+	border-radius: 6px;
+	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.ghmd-rendered pre {
+	padding: 16px;
+	overflow-x: auto;
+	font-size: 85%;
+	line-height: 1.45;
+	background: #f6f8fa;
+	border-radius: 6px;
+	margin-bottom: 16px;
+}
+
+.ghmd-rendered pre code {
+	padding: 0;
+	background: transparent;
+	border-radius: 0;
+	font-size: 100%;
+}
+
+.ghmd-rendered blockquote {
+	margin: 0 0 16px 0;
+	padding: 0 1em;
+	color: #656d76;
+	border-left: 4px solid #d0d7de;
+}
+
+.ghmd-rendered table {
+	border-collapse: collapse;
+	width: 100%;
+	margin-bottom: 16px;
+}
+
+.ghmd-rendered table th,
+.ghmd-rendered table td {
+	padding: 6px 13px;
+	border: 1px solid #d0d7de;
+}
+
+.ghmd-rendered table th {
+	font-weight: 600;
+	background: #f6f8fa;
+}
+
+.ghmd-rendered table tr:nth-child(even) {
+	background: #f6f8fa;
+}
+
+.ghmd-rendered img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+.ghmd-rendered ul,
+.ghmd-rendered ol {
+	padding-left: 2em;
+	margin-bottom: 16px;
+}
+
+.ghmd-rendered li + li {
+	margin-top: 0.25em;
+}
+
+.ghmd-rendered hr {
+	height: 0.25em;
+	padding: 0;
+	margin: 24px 0;
+	background: #d0d7de;
+	border: 0;
+}
+
+/* Task list items (GitHub-flavored) */
+.ghmd-rendered .task-list-item {
+	list-style-type: none;
+	margin-left: -1.5em;
+}
+
+.ghmd-rendered .task-list-item input[type="checkbox"] {
+	margin-right: 0.5em;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+	.ghmd-container {
+		flex-direction: column;
+		min-height: auto;
+	}
+
+	.ghmd-sidebar {
+		width: 100%;
+		min-width: 100%;
+		max-height: 300px;
+		border-right: none;
+		border-bottom: 1px solid #d0d7de;
+	}
+
+	.ghmd-content {
+		max-height: none;
+		padding: 16px;
+	}
+}
